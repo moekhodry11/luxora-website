@@ -17,6 +17,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:start;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+p,dd,.d{text-wrap:pretty}
 h1,h2,h3{font-weight:800;line-height:1.25;text-wrap:balance}
 html[lang=en] h1,html[lang=en] h2{line-height:1.06;letter-spacing:-.02em;font-stretch:92%}
 h2{font-size:clamp(1.9rem,4.2vw,3.5rem)}
@@ -124,7 +125,7 @@ html[dir=rtl] .slide input::-moz-range-track{background:linear-gradient(to left,
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .pair article{color:var(--ink);display:flex;flex-direction:column}
 .plaster{background:#b1aca7}
-.pair img{width:100%;aspect-ratio:1/.86;object-fit:cover;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.pair img{width:100%;aspect-ratio:1/.96;object-fit:cover;-webkit-mask-image:linear-gradient(#000 91%,transparent);mask-image:linear-gradient(#000 91%,transparent)}
 .pair .copy{padding:8px var(--side) var(--gap)}
 .pair h2{font-size:clamp(1.7rem,2.9vw,2.5rem)}
 .pair p{margin-top:14px;max-width:32em;font-size:1.08rem}
@@ -194,7 +195,7 @@ footer img{width:min(100%,560px);margin:0 auto}
 }
 @media (max-aspect-ratio:4/5){
   .hero{justify-content:flex-start;padding-top:104px;padding-bottom:28px;max-height:1500px}
-  .hero::after,html[dir=ltr] .hero::after{background:linear-gradient(rgba(6,7,9,.88),rgba(6,7,9,.62) 33%,rgba(6,7,9,0) 52%)}
+  .hero::after,html[dir=ltr] .hero::after{background:linear-gradient(rgba(6,7,9,.88),rgba(6,7,9,.6) 26%,rgba(6,7,9,0) 42%)}
   .room img{object-position:50% 50%}
   .say,.panel{width:100%;max-width:560px}
   .panel{margin-top:auto}
@@ -214,7 +215,7 @@ footer img{width:min(100%,560px);margin:0 auto}
   .ways b{font-size:1.04rem}
   .chosen{display:block;margin-top:16px;min-height:3.5em;font-size:1.08rem}
   .types .copy,.lighting .copy{padding:0 var(--side) 64px}
-  .lighting .shot{min-height:0;aspect-ratio:4/3}
+  .lighting .shot{min-height:0;aspect-ratio:4/3;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
   .lighting .copy{padding-top:12px}
   .pair .copy{padding-bottom:56px}
   .install ol{grid-template-columns:minmax(0,1fr)}
