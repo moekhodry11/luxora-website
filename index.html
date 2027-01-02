@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-country="all">
 <head>
 <meta charset="utf-8">
-<title>LUXORA | منزل ذكي</title>
-<meta name="claude:search" content="Preview website for LUXORA, a smart home brand: smart locks, lighting, switches and power strips for Egypt and the UAE. Press the power button to light a 3D rendered room, try the ways to open a lock and slide the light colour. Black, silver and gold, Arabic and English.">
+<title data-en="LUXORA | Smart living">LUXORA | منزل ذكي</title>
+<meta name="claude:search" content="Preview website for LUXORA, a smart home brand: smart locks, lighting, switches and power strips for Egypt and the UAE. Press the power button to light a 3D rendered room, try the ways to open a lock, answer three questions about your door to see which lock fits it, and slide the light colour. Black, silver and gold, Arabic and English.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="LUXORA: أقفال وإضاءة ومفاتيح ومشتركات ذكية لمصر والإمارات. قريبًا.">
 <meta name="robots" content="noindex">
@@ -16,12 +16,18 @@
 <link rel="icon" href="assets/logo/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/icon-180.png">
 <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script>
 (function () {
-  var r = document.documentElement, l = null;
+  var r = document.documentElement, q = new URLSearchParams(location.search), l = null, saved = null, here;
   r.className = 'js';
-  try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('luxora-lang'); } catch (e) {}
+  try { l = localStorage.getItem('luxora-lang'); saved = localStorage.getItem('luxora-country'); } catch (e) {}
+  // The device's time zone tells the country. It is a good guess, not a proof.
+  try { here = { 'Africa/Cairo': 'eg', 'Egypt': 'eg', 'Asia/Dubai': 'ae' }[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (e) {}
+  // The general page opens the visitor's own country. Add ?all to stay here.
+  var c = saved === 'eg' || saved === 'ae' ? saved : here;
+  if (c && !q.has('all')) { location.replace(c + '/' + location.search + location.hash); return; }
+  l = q.get('lang') || l;
   if (l === 'en') { r.lang = 'en'; r.dir = 'ltr'; }
 })();
 </script>
@@ -33,10 +39,12 @@
   <a class="brand" href="#top"><img src="assets/logo/luxora-wordmark.svg" width="1573" height="246" alt="LUXORA"></a>
   <nav id="nav" data-label-ar="أقسام الصفحة" data-label-en="Page sections" aria-label="أقسام الصفحة">
         <a href="#locks"><span lang="ar">الأقفال</span><span lang="en">Locks</span></a>
+        <a href="#finder"><span lang="ar">اختر قفلك</span><span lang="en">Find your lock</span></a>
         <a href="#lighting"><span lang="ar">الإضاءة</span><span lang="en">Lighting</span></a>
         <a href="#switches"><span lang="ar">المفاتيح والمشتركات</span><span lang="en">Switches and strips</span></a>
         <a href="#install"><span lang="ar">التركيب</span><span lang="en">Installation</span></a>
         <a href="#faq"><span lang="ar">الأسئلة</span><span lang="en">Questions</span></a>
+        <span class="cc" role="group" data-label-ar="البلد" data-label-en="Country" aria-label="البلد"><a href="eg/" data-pick="eg"><i></i><span lang="ar">مصر</span><span lang="en">Egypt</span></a><a href="ae/" data-pick="ae"><i></i><span lang="ar">الإمارات</span><span lang="en">UAE</span></a></span>
   </nav>
   <button type="button" id="lang" lang="en" class="keep">English</button>
   <button type="button" id="menu" aria-expanded="false" aria-controls="nav" data-label-ar="القائمة" data-label-en="Menu" aria-label="القائمة"><i></i><i></i></button>
@@ -88,15 +96,67 @@
     </figure>
   </section>
 
-  <section class="types silver">
-    <img src="assets/img/cylinder.webp" width="900" height="900" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لقفل أسطواني بواجهة دائرية وأرقام حول قارئ البصمة" data-alt-en="Concept design of a cylinder lock with a round face and digits around the fingerprint reader" alt="تصميم تصوّري لقفل أسطواني بواجهة دائرية وأرقام حول قارئ البصمة">
-    <div class="copy">
-      <h2><span lang="ar">أي نوع يناسب بابك؟</span><span lang="en">Which type fits your door?</span></h2>
-      <dl>
-        <div><dt><span lang="ar">قفل بمقبض</span><span lang="en">Lock with a handle</span></dt><dd><span lang="ar">يستبدل المقبض والكالون بالكامل. اختيار جيد لباب جديد أو لتغيير شامل.</span><span lang="en">Replaces the whole handle and latch. A good choice for a new door or a full change.</span></dd></div>
-        <div><dt><span lang="ar">قفل أسطواني</span><span lang="en">Cylinder lock</span></dt><dd><span lang="ar">يركب مكان السلندر فقط، ويبقى الباب والمقبض كما هما.</span><span lang="en">Takes the place of the cylinder only. The door and the handle stay as they are.</span></dd></div>
-        <div><dt><span lang="ar">قبل الاختيار</span><span lang="en">Before you choose</span></dt><dd><span lang="ar">نحتاج ثلاثة أشياء من بابك: السُمك، ومقاس السلندر، واتجاه الفتح.</span><span lang="en">We need three things from your door: its thickness, the cylinder size and which way it opens.</span></dd></div>
-      </dl>
+  <!-- Which lock fits: three questions, answered on the page -->
+  <section class="finder silver" id="finder">
+    <form id="door">
+      <h2><span lang="ar">أي قفل يناسب بابك؟</span><span lang="en">Which lock fits your door?</span></h2>
+      <p class="lead"><span lang="ar">ثلاثة أسئلة عن بابك، وتظهر لك النتيجة مع رسالة جاهزة لنا.</span><span lang="en">Three questions about your door. You get the match, and a message ready to send us.</span></p>
+      <fieldset>
+        <legend><span lang="ar">أين سيُركّب القفل؟</span><span lang="en">Where will the lock go?</span></legend>
+        <label><input type="radio" name="type" value="handle" checked><span class="opt"><i></i><span lang="ar">باب شقة، خشب أو مصفح</span><span lang="en">An apartment door, wood or armoured</span></span></label>
+        <label><input type="radio" name="type" value="cylinder"><span class="opt"><i></i><span lang="ar">باب أريد أن يبقى مقبضه كما هو</span><span lang="en">A door whose handle I want to keep</span></span></label>
+        <label><input type="radio" name="type" value="gate"><span class="opt"><i></i><span lang="ar">بوابة حديد خارج البيت</span><span lang="en">A metal gate outside the house</span></span></label>
+      </fieldset>
+      <div class="mm">
+        <label for="mm"><span lang="ar">كم سُمك الباب بالمليمتر؟</span><span lang="en">How thick is the door, in millimetres?</span></label>
+        <input id="mm" type="number" inputmode="numeric" min="10" max="200" dir="ltr" aria-describedby="mmh">
+        <small id="mmh"><span lang="ar">قِسه من حافة الباب وهو مفتوح. لو لا تعرفه، اتركه فارغًا.</span><span lang="en">Measure the edge with the door open. Leave it empty if you are not sure.</span></small>
+      </div>
+      <fieldset>
+        <legend><span lang="ar">هل تريد فتحه وأنت خارج البيت؟</span><span lang="en">Do you want to open it while you are away?</span></legend>
+        <div class="yn">
+        <label><input type="radio" name="away" value="yes" checked><span class="opt"><i></i><span lang="ar">نعم، من الهاتف</span><span lang="en">Yes, from my phone</span></span></label>
+        <label><input type="radio" name="away" value="no"><span class="opt"><i></i><span lang="ar">لا، من عند الباب فقط</span><span lang="en">No, only at the door</span></span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="match" id="match" data-type="handle">
+      <div class="pics">
+        <img data-for="handle" src="assets/img/lock.webp" width="1200" height="1500" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لقفل LUXORA بمقبض" data-alt-en="Concept design of a LUXORA lock with a handle" alt="تصميم تصوّري لقفل LUXORA بمقبض">
+        <img data-for="cylinder" src="assets/img/cylinder.webp" width="900" height="900" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لقفل أسطواني بواجهة دائرية وأرقام حول قارئ البصمة" data-alt-en="Concept design of a cylinder lock with a round face and digits around the fingerprint reader" alt="تصميم تصوّري لقفل أسطواني بواجهة دائرية وأرقام حول قارئ البصمة">
+        <img data-for="gate" src="assets/img/gate.webp" width="900" height="900" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لقفل بوابة بغطاء يحميه من المطر" data-alt-en="Concept design of a gate lock with a hood that keeps the rain off" alt="تصميم تصوّري لقفل بوابة بغطاء يحميه من المطر">
+      </div>
+      <div class="answer" aria-live="polite">
+        <div data-for="handle"><h3><span lang="ar">قفل بمقبض</span><span lang="en">Lock with a handle</span></h3><p><span lang="ar">يستبدل المقبض والكالون بالكامل.</span><span lang="en">Replaces the whole handle and latch.</span></p></div>
+        <div data-for="cylinder" hidden><h3><span lang="ar">قفل أسطواني</span><span lang="en">Cylinder lock</span></h3><p><span lang="ar">يركب مكان السلندر فقط، ويبقى الباب والمقبض كما هما.</span><span lang="en">Takes the place of the cylinder only. The door and the handle stay as they are.</span></p></div>
+        <div data-for="gate" hidden><h3><span lang="ar">قفل بوابة</span><span lang="en">Gate lock</span></h3><p><span lang="ar">يركب من الخارج، فلا بد أن يتحمل الشمس والحرارة والمطر.</span><span lang="en">Fitted outside, so it has to stand up to sun, heat and rain.</span></p></div>
+        <ul>
+          <li data-mm="none"><span lang="ar">نحتاج سُمك الباب قبل أن نؤكد الموديل.</span><span lang="en">We need the door thickness before we confirm a model.</span></li>
+          <li data-mm="ok" hidden><span lang="ar">سُمك <bdi class="n"></bdi> مم شائع، ونراجعه على الموديل قبل الطلب.</span><span lang="en"><bdi class="n"></bdi> mm is common. We check it against the model before you order.</span></li>
+          <li data-mm="check" hidden><span lang="ar">سُمك <bdi class="n"></bdi> مم لا يناسب كل الأقفال. جهّز صورة لحافة الباب.</span><span lang="en"><bdi class="n"></bdi> mm does not suit every lock. Have a photo of the door edge ready.</span></li>
+          <li data-for="handle"><span lang="ar">نحتاج أيضًا اتجاه فتح الباب وصورة للمقبض الحالي.</span><span lang="en">We also need which way the door opens and a photo of the current handle.</span></li>
+          <li data-for="cylinder" hidden><span lang="ar">نحتاج أيضًا طول السلندر من الداخل ومن الخارج.</span><span lang="en">We also need the cylinder length, inside and outside.</span></li>
+          <li data-for="gate" hidden><span lang="ar">نحتاج أيضًا صورة للبوابة ومكان القفل الحالي.</span><span lang="en">We also need a photo of the gate and where the lock sits now.</span></li>
+          <li data-away><span lang="ar">للفتح من بعيد نختار نوعًا فيه واي فاي، أو معه جهاز الربط المناسب.</span><span lang="en">To open it from afar, we pick a Wi-Fi model or add the gateway that matches it.</span></li>
+        </ul>
+        <div class="send">
+          <b><span lang="ar">رسالتك جاهزة</span><span lang="en">Your message is ready</span></b>
+          <p id="msg"></p>
+          <div class="go" id="go"><button type="button" id="copy"><span lang="ar">انسخ الرسالة</span><span lang="en">Copy the message</span></button></div>
+          <small id="copied" role="status"></small>
+        </div>
+        <div id="parts" hidden>
+          <i data-p="hi"><span lang="ar">مرحبًا LUXORA، أريد قفلًا ذكيًا.</span><span lang="en">Hello LUXORA, I want a smart lock.</span></i>
+          <i data-p="door"><span lang="ar">الباب</span><span lang="en">Door</span></i>
+          <i data-p="thick"><span lang="ar">السُمك</span><span lang="en">Thickness</span></i>
+          <i data-p="unit"><span lang="ar">مم</span><span lang="en">mm</span></i>
+          <i data-p="unknown"><span lang="ar">لا أعرفه</span><span lang="en">not sure</span></i>
+          <i data-p="away"><span lang="ar">الفتح من بعيد</span><span lang="en">Open while away</span></i>
+          <i data-p="lock"><span lang="ar">النوع المقترح</span><span lang="en">Suggested type</span></i>
+          <i data-p="done"><span lang="ar">نُسخت الرسالة.</span><span lang="en">Message copied.</span></i>
+          <i data-p="manual"><span lang="ar">حدّد الرسالة وانسخها بيدك.</span><span lang="en">Select the message and copy it by hand.</span></i>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -180,8 +240,8 @@
   <section class="lands gold" id="countries">
     <h2><span lang="ar">لكل بلد نسخته</span><span lang="en">Each country gets its own version</span></h2>
     <div class="two">
-      <div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="44"/><circle class="f" cx="41" cy="60" r="5.5"/><circle class="f" cx="79" cy="60" r="5.5"/><path class="f" d="M54 14h12v11H54zM54 95h12v11H54z"/></svg><h3><span lang="ar">مصر</span><span lang="en">Egypt</span></h3><p><span lang="ar">مقابس أوروبية مستديرة، من النوع C وF.</span><span lang="en">Round European sockets, types C and F.</span></p></div>
-      <div><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="14"/><path class="f" d="M54 30h12v24H54zM26 72h21v12H26zM73 72h21v12H73z"/></svg><h3><span lang="ar">الإمارات</span><span lang="en">UAE</span></h3><p><span lang="ar">مقابس بريطانية بثلاث فتحات، من النوع G.</span><span lang="en">British three-pin sockets, type G.</span></p></div>
+      <div><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="44"/><circle class="f" cx="41" cy="60" r="5.5"/><circle class="f" cx="79" cy="60" r="5.5"/><path class="f" d="M54 14h12v11H54zM54 95h12v11H54z"/></svg><h3><span lang="ar">مصر</span><span lang="en">Egypt</span></h3><p><span lang="ar">مقابس أوروبية مستديرة، من النوع C وF.</span><span lang="en">Round European sockets, types C and F.</span><br><span lang="ar">الأسعار بالجنيه، وتُعلن مع الإطلاق.</span><span lang="en">Prices in Egyptian pounds, announced at launch.</span></p><a href="eg/" data-pick="eg"><span lang="ar">افتح نسخة مصر</span><span lang="en">Open the Egypt version</span></a></div>
+      <div><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="14"/><path class="f" d="M54 30h12v24H54zM26 72h21v12H26zM73 72h21v12H73z"/></svg><h3><span lang="ar">الإمارات</span><span lang="en">UAE</span></h3><p><span lang="ar">مقابس بريطانية بثلاث فتحات، من النوع G.</span><span lang="en">British three-pin sockets, type G.</span><br><span lang="ar">الأسعار بالدرهم، وتُعلن مع الإطلاق.</span><span lang="en">Prices in dirhams, announced at launch.</span></p><a href="ae/" data-pick="ae"><span lang="ar">افتح نسخة الإمارات</span><span lang="en">Open the UAE version</span></a></div>
     </div>
   </section>
 
@@ -202,10 +262,11 @@
 <footer>
   <img src="assets/logo/luxora-logo-full.svg" width="1600" height="850" loading="lazy" alt="LUXORA Smart Living">
   <p class="soon"><span lang="ar">قريبًا في مصر والإمارات</span><span lang="en">Coming soon to Egypt and the UAE</span></p>
+  <span class="cc" role="group" data-label-ar="البلد" data-label-en="Country" aria-label="البلد"><a href="eg/" data-pick="eg"><i></i><span lang="ar">مصر</span><span lang="en">Egypt</span></a><a href="ae/" data-pick="ae"><i></i><span lang="ar">الإمارات</span><span lang="en">UAE</span></a></span>
   <div id="contact" hidden></div>
   <p class="small"><span lang="ar">موقع معاينة. كل صور المنتجات تصاميم تصوّرية، وليست منتجات معروضة للبيع.</span><span lang="en">Preview site. All product pictures are concept designs, not products on sale.</span></p>
 </footer>
-<script src="config.js"></script>
-<script src="site.js"></script>
+<script src="config.js?v=3"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>

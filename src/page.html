@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-country="{{country}}">
+<head>
+<meta charset="utf-8">
+<title data-en="[[eg:LUXORA Egypt | Smart living]][[ae:LUXORA UAE | Smart living]][[all:LUXORA | Smart living]]">[[eg:LUXORA مصر | بيتك الذكي]][[ae:LUXORA الإمارات | منزل ذكي]][[all:LUXORA | منزل ذكي]]</title>
+<meta name="claude:search" content="Preview website for LUXORA, a smart home brand: smart locks, lighting, switches and power strips for [[eg:Egypt]][[ae:the UAE]][[all:Egypt and the UAE]]. Press the power button to light a 3D rendered room, try the ways to open a lock, answer three questions about your door to see which lock fits it, and slide the light colour. Black, silver and gold, Arabic and English.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="LUXORA: أقفال وإضاءة ومفاتيح ومشتركات ذكية [[eg:لمصر]][[ae:للإمارات]][[all:لمصر والإمارات]]. قريبًا.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08090b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LUXORA Smart Living[[eg: | مصر]][[ae: | الإمارات]]">
+<meta property="og:description" content="[[eg:دوس على الزرار، البيت ينوّر.]][[ae,all:اضغط الزر، يضيء البيت.]]">
+<meta property="og:image" content="https://moekhodry11.github.io/luxora-website/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{b}}assets/logo/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{b}}assets/logo/icon-180.png">
+<link rel="preload" href="{{b}}assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{b}}style.css?v=3">
+<script>
+(function () {
+  var r = document.documentElement, q = new URLSearchParams(location.search), l = null, saved = null, here;
+  r.className = 'js';
+  try { l = localStorage.getItem('luxora-lang'); saved = localStorage.getItem('luxora-country'); } catch (e) {}
+  // The device's time zone tells the country. It is a good guess, not a proof.
+  try { here = { 'Africa/Cairo': 'eg', 'Egypt': 'eg', 'Asia/Dubai': 'ae' }[Intl.DateTimeFormat().resolvedOptions().timeZone]; } catch (e) {}
+[[all:  // The general page opens the visitor's own country. Add ?all to stay here.
+  var c = saved === 'eg' || saved === 'ae' ? saved : here;
+  if (c && !q.has('all')) { location.replace(c + '/' + location.search + location.hash); return; }
+]][[eg,ae:  // Somebody opened the other country's link: offer theirs, never move them.
+  if (here && here !== '{{country}}' && saved !== '{{country}}') r.className += ' elsewhere';
+]]  l = q.get('lang') || l[[ae: || (/^ar/i.test(navigator.language) ? 'ar' : 'en')]];
+  if (l === 'en') { r.lang = 'en'; r.dir = 'ltr'; }
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="ar">انتقل إلى المحتوى</span><span lang="en">Skip to content</span></a>
+
+[[eg,ae:<aside class="suggest">
+  <p>[[eg-:<span lang="ar">يبدو أنك في الإمارات. هل تريد فتح نسخة الإمارات؟</span><span lang="en">You seem to be in the UAE. Open the UAE version?</span>]][[ae-:<span lang="ar">يبدو أنك في مصر. هل تريد فتح نسخة مصر؟</span><span lang="en">You seem to be in Egypt. Open the Egypt version?</span>]]</p>
+  <a href="../{{other}}/" data-pick="{{other}}">[[eg-:<span lang="ar">نسخة الإمارات</span><span lang="en">UAE version</span>]][[ae-:<span lang="ar">نسخة مصر</span><span lang="en">Egypt version</span>]]</a>
+  <button type="button" id="stay"><span lang="ar">ابقَ هنا</span><span lang="en">Stay here</span></button>
+</aside>
+]]<header>
+  <a class="brand" href="#top"><img src="{{b}}assets/logo/luxora-wordmark.svg" width="1573" height="246" alt="LUXORA"></a>
+  <nav id="nav" data-label-ar="أقسام الصفحة" data-label-en="Page sections" aria-label="أقسام الصفحة">
+        <a href="#locks"><span lang="ar">الأقفال</span><span lang="en">Locks</span></a>
+        <a href="#finder"><span lang="ar">اختر قفلك</span><span lang="en">Find your lock</span></a>
+        <a href="#lighting"><span lang="ar">الإضاءة</span><span lang="en">Lighting</span></a>
+        <a href="#switches"><span lang="ar">المفاتيح والمشتركات</span><span lang="en">Switches and strips</span></a>
+        <a href="#install"><span lang="ar">التركيب</span><span lang="en">Installation</span></a>
+        <a href="#faq"><span lang="ar">الأسئلة</span><span lang="en">Questions</span></a>
+        <span class="cc" role="group" data-label-ar="البلد" data-label-en="Country" aria-label="البلد"><a href="{{b}}eg/" data-pick="eg"[[eg: aria-current="true"]]><i></i><span lang="ar">مصر</span><span lang="en">Egypt</span></a><a href="{{b}}ae/" data-pick="ae"[[ae: aria-current="true"]]><i></i><span lang="ar">الإمارات</span><span lang="en">UAE</span></a></span>
+  </nav>
+  <button type="button" id="lang" lang="en" class="keep">English</button>
+  <button type="button" id="menu" aria-expanded="false" aria-controls="nav" data-label-ar="القائمة" data-label-en="Menu" aria-label="القائمة"><i></i><i></i></button>
+</header>
+
+<main id="main">
+
+  <!-- 1. The room -->
+  <section class="hero" id="top">
+    <div class="room" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="{{b}}assets/img/room-base-port.webp" width="880" height="1600"><img class="base" src="{{b}}assets/img/room-base-land.webp" width="1840" height="1035" alt="" decoding="async" fetchpriority="high"></picture>
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="{{b}}assets/img/room-strip-port.webp" width="880" height="1600"><img class="light strip" src="{{b}}assets/img/room-strip-land.webp" width="1840" height="1035" alt="" decoding="async" ></picture>
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="{{b}}assets/img/room-pendant-port.webp" width="880" height="1600"><img class="light pendant" src="{{b}}assets/img/room-pendant-land.webp" width="1840" height="1035" alt="" decoding="async" ></picture>
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="{{b}}assets/img/room-lamp-port.webp" width="880" height="1600"><img class="light lamp" src="{{b}}assets/img/room-lamp-land.webp" width="1840" height="1035" alt="" decoding="async" ></picture>
+    </div>
+    <div class="say">
+      <h1><span lang="ar">اضغط الزر، يضيء البيت</span><span lang="en">Press the button. The house lights up.</span></h1>
+      <p><span lang="ar">أقفال وإضاءة ومفاتيح ومشتركات ذكية [[eg:لبيوت مصر]][[ae:لبيوت الإمارات]][[all:لبيوت مصر والإمارات]]، تتحكم فيها كلها من هاتفك.</span><span lang="en">Smart locks, lighting, switches and power strips for homes in [[eg:Egypt]][[ae:the UAE]][[all:Egypt and the UAE]], all run from your phone.</span></p>
+      <button type="button" class="power" id="power" aria-pressed="false" data-label-ar="تشغيل كل الأنوار أو إطفاؤها" data-label-en="Turn all the lights on or off" aria-label="تشغيل كل الأنوار أو إطفاؤها"><svg viewBox="0 0 120 120" aria-hidden="true"><path class="ring" d="M75.6 25.2A38 38 0 1 1 44.4 25.2"/><path class="bar" d="M60 14V56"/></svg></button>
+    </div>
+    <div class="panel" role="group" data-label-ar="أنوار الغرفة" data-label-en="Room lights" aria-label="أنوار الغرفة">
+        <button type="button" class="sw" data-light="strip" aria-pressed="false"><i></i><span lang="ar">شريط LED</span><span lang="en">LED strip</span></button>
+        <button type="button" class="sw" data-light="pendant" aria-pressed="false"><i></i><span lang="ar">إضاءة السقف</span><span lang="en">Ceiling lights</span></button>
+        <button type="button" class="sw" data-light="lamp" aria-pressed="false"><i></i><span lang="ar">المصباح</span><span lang="en">Table lamp</span></button>
+    </div>
+  </section>
+
+  <p class="note"><span lang="ar">هذا موقع معاينة. المنتجات قريبًا، والصور تصاميم تصوّرية مرسومة بالكمبيوتر.</span><span lang="en">This is a preview site. Products are coming soon, and the pictures are computer-drawn concept designs.</span></p>
+
+  <!-- 2. Locks -->
+  <section class="lock silver" id="locks">
+    <div class="copy">
+      <h2><span lang="ar">افتح بابك بالطريقة التي تناسبك</span><span lang="en">Open your door the way that suits you</span></h2>
+      <p class="lead"><span lang="ar">القفل الذكي هو أول منتج من LUXORA. اختر طريقة وشاهد مكانها على القفل.</span><span lang="en">The smart lock is the first LUXORA product. Pick a way in and see where it sits on the lock.</span></p>
+      <ul class="ways">
+          <li><button type="button" data-way="finger" aria-pressed="true"><b><span lang="ar">البصمة</span><span lang="en">Fingerprint</span></b><span class="d"><span lang="ar">لمسة واحدة، ولا شيء تحمله أو تنساه.</span><span lang="en">One touch, and nothing to carry or forget.</span></span></button></li>
+          <li><button type="button" data-way="code" aria-pressed="false"><b><span lang="ar">الرقم السري</span><span lang="en">Code</span></b><span class="d"><span lang="ar">رقم لكل فرد في البيت، ورقم مؤقت للضيف.</span><span lang="en">A code for each person at home, and a temporary one for a guest.</span></span></button></li>
+          <li><button type="button" data-way="card" aria-pressed="false"><b><span lang="ar">الكارت</span><span lang="en">Card</span></b><span class="d"><span lang="ar">قرّب الكارت من لوحة الأرقام فيفتح الباب.</span><span lang="en">Hold the card near the keypad and the door opens.</span></span></button></li>
+          <li><button type="button" data-way="phone" aria-pressed="false"><b><span lang="ar">الهاتف</span><span lang="en">Phone</span></b><span class="d"><span lang="ar">افتح الباب لأهلك وأنت في العمل.</span><span lang="en">Open the door for your family while you are at work.</span></span></button></li>
+          <li><button type="button" data-way="key" aria-pressed="false"><b><span lang="ar">المفتاح</span><span lang="en">Key</span></b><span class="d"><span lang="ar">مفتاح عادي للطوارئ، مثل أي باب.</span><span lang="en">An ordinary key for emergencies, like any door.</span></span></button></li>
+      </ul>
+      <p class="chosen" aria-live="polite"></p>
+    </div>
+    <figure>
+      <div class="shot" id="lockshot" data-way="finger">
+        <img src="{{b}}assets/img/lock.webp" width="1200" height="1500" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لقفل LUXORA بمقبض: واجهة زجاج أسود وأرقام مضيئة وقارئ بصمة" data-alt-en="Concept design of a LUXORA lock with a handle: black glass face, lit digits and a fingerprint reader" alt="تصميم تصوّري لقفل LUXORA بمقبض: واجهة زجاج أسود وأرقام مضيئة وقارئ بصمة">
+        <i class="spot"></i>
+      </div>
+    </figure>
+  </section>
+
+  <!-- Which lock fits: three questions, answered on the page -->
+  <section class="finder silver" id="finder">
+    <form id="door">
+      <h2><span lang="ar">أي قفل يناسب بابك؟</span><span lang="en">Which lock fits your door?</span></h2>
+      <p class="lead"><span lang="ar">ثلاثة أسئلة عن بابك، وتظهر لك النتيجة مع رسالة جاهزة لنا.</span><span lang="en">Three questions about your door. You get the match, and a message ready to send us.</span></p>
+      <fieldset>
+        <legend><span lang="ar">أين سيُركّب القفل؟</span><span lang="en">Where will the lock go?</span></legend>
+        <label><input type="radio" name="type" value="handle" checked><span class="opt"><i></i><span lang="ar">باب شقة، خشب أو مصفح</span><span lang="en">An apartment door, wood or armoured</span></span></label>
+        <label><input type="radio" name="type" value="cylinder"><span class="opt"><i></i><span lang="ar">باب أريد أن يبقى مقبضه كما هو</span><span lang="en">A door whose handle I want to keep</span></span></label>
+        <label><input type="radio" name="type" value="gate"><span class="opt"><i></i><span lang="ar">بوابة حديد خارج البيت</span><span lang="en">A metal gate outside the house</span></span></label>
+      </fieldset>
+      <div class="mm">
+        <label for="mm"><span lang="ar">كم سُمك الباب بالمليمتر؟</span><span lang="en">How thick is the door, in millimetres?</span></label>
+        <input id="mm" type="number" inputmode="numeric" min="10" max="200" dir="ltr" aria-describedby="mmh">
+        <small id="mmh"><span lang="ar">قِسه من حافة الباب وهو مفتوح. لو لا تعرفه، اتركه فارغًا.</span><span lang="en">Measure the edge with the door open. Leave it empty if you are not sure.</span></small>
+      </div>
+      <fieldset>
+        <legend><span lang="ar">هل تريد فتحه وأنت خارج البيت؟</span><span lang="en">Do you want to open it while you are away?</span></legend>
+        <div class="yn">
+        <label><input type="radio" name="away" value="yes" checked><span class="opt"><i></i><span lang="ar">نعم، من الهاتف</span><span lang="en">Yes, from my phone</span></span></label>
+        <label><input type="radio" name="away" value="no"><span class="opt"><i></i><span lang="ar">لا، من عند الباب فقط</span><span lang="en">No, only at the door</span></span></label>
+        </div>
+      </fieldset>
+    </form>
+    <div class="match" id="match" data-type="handle">
+      <div class="pics">
+        <img data-for="handle" src="{{b}}assets/img/lock.webp" width="1200" height="1500" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لقفل LUXORA بمقبض" data-alt-en="Concept design of a LUXORA lock with a handle" alt="تصميم تصوّري لقفل LUXORA بمقبض">
+        <img data-for="cylinder" src="{{b}}assets/img/cylinder.webp" width="900" height="900" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لقفل أسطواني بواجهة دائرية وأرقام حول قارئ البصمة" data-alt-en="Concept design of a cylinder lock with a round face and digits around the fingerprint reader" alt="تصميم تصوّري لقفل أسطواني بواجهة دائرية وأرقام حول قارئ البصمة">
+        <img data-for="gate" src="{{b}}assets/img/gate.webp" width="900" height="900" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لقفل بوابة بغطاء يحميه من المطر" data-alt-en="Concept design of a gate lock with a hood that keeps the rain off" alt="تصميم تصوّري لقفل بوابة بغطاء يحميه من المطر">
+      </div>
+      <div class="answer" aria-live="polite">
+        <div data-for="handle"><h3><span lang="ar">قفل بمقبض</span><span lang="en">Lock with a handle</span></h3><p><span lang="ar">يستبدل المقبض والكالون بالكامل.</span><span lang="en">Replaces the whole handle and latch.</span></p></div>
+        <div data-for="cylinder" hidden><h3><span lang="ar">قفل أسطواني</span><span lang="en">Cylinder lock</span></h3><p><span lang="ar">يركب مكان السلندر فقط، ويبقى الباب والمقبض كما هما.</span><span lang="en">Takes the place of the cylinder only. The door and the handle stay as they are.</span></p></div>
+        <div data-for="gate" hidden><h3><span lang="ar">قفل بوابة</span><span lang="en">Gate lock</span></h3><p><span lang="ar">يركب من الخارج، فلا بد أن يتحمل الشمس والحرارة والمطر.</span><span lang="en">Fitted outside, so it has to stand up to sun, heat and rain.</span></p></div>
+        <ul>
+          <li data-mm="none"><span lang="ar">نحتاج سُمك الباب قبل أن نؤكد الموديل.</span><span lang="en">We need the door thickness before we confirm a model.</span></li>
+          <li data-mm="ok" hidden><span lang="ar">سُمك <bdi class="n"></bdi> مم شائع، ونراجعه على الموديل قبل الطلب.</span><span lang="en"><bdi class="n"></bdi> mm is common. We check it against the model before you order.</span></li>
+          <li data-mm="check" hidden><span lang="ar">سُمك <bdi class="n"></bdi> مم لا يناسب كل الأقفال. جهّز صورة لحافة الباب.</span><span lang="en"><bdi class="n"></bdi> mm does not suit every lock. Have a photo of the door edge ready.</span></li>
+          <li data-for="handle"><span lang="ar">نحتاج أيضًا اتجاه فتح الباب وصورة للمقبض الحالي.</span><span lang="en">We also need which way the door opens and a photo of the current handle.</span></li>
+          <li data-for="cylinder" hidden><span lang="ar">نحتاج أيضًا طول السلندر من الداخل ومن الخارج.</span><span lang="en">We also need the cylinder length, inside and outside.</span></li>
+          <li data-for="gate" hidden><span lang="ar">نحتاج أيضًا صورة للبوابة ومكان القفل الحالي.</span><span lang="en">We also need a photo of the gate and where the lock sits now.</span></li>
+          <li data-away><span lang="ar">للفتح من بعيد نختار نوعًا فيه واي فاي، أو معه جهاز الربط المناسب.</span><span lang="en">To open it from afar, we pick a Wi-Fi model or add the gateway that matches it.</span></li>
+        </ul>
+        <div class="send">
+          <b><span lang="ar">رسالتك جاهزة</span><span lang="en">Your message is ready</span></b>
+          <p id="msg"></p>
+          <div class="go" id="go"><button type="button" id="copy"><span lang="ar">انسخ الرسالة</span><span lang="en">Copy the message</span></button></div>
+          <small id="copied" role="status"></small>
+        </div>
+        <div id="parts" hidden>
+          <i data-p="hi"><span lang="ar">[[eg:أهلًا LUXORA، أنا من مصر وعايز قفل ذكي.]][[ae:مرحبًا LUXORA، أنا من الإمارات وأريد قفلًا ذكيًا.]][[all:مرحبًا LUXORA، أريد قفلًا ذكيًا.]]</span><span lang="en">Hello LUXORA, [[eg:I am in Egypt and ]][[ae:I am in the UAE and ]]I want a smart lock.</span></i>
+          <i data-p="door"><span lang="ar">الباب</span><span lang="en">Door</span></i>
+          <i data-p="thick"><span lang="ar">السُمك</span><span lang="en">Thickness</span></i>
+          <i data-p="unit"><span lang="ar">مم</span><span lang="en">mm</span></i>
+          <i data-p="unknown"><span lang="ar">لا أعرفه</span><span lang="en">not sure</span></i>
+          <i data-p="away"><span lang="ar">الفتح من بعيد</span><span lang="en">Open while away</span></i>
+          <i data-p="lock"><span lang="ar">النوع المقترح</span><span lang="en">Suggested type</span></i>
+          <i data-p="done"><span lang="ar">نُسخت الرسالة.</span><span lang="en">Message copied.</span></i>
+          <i data-p="manual"><span lang="ar">حدّد الرسالة وانسخها بيدك.</span><span lang="en">Select the message and copy it by hand.</span></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Lighting -->
+  <section class="lighting" id="lighting">
+    <div class="shot" id="bulb">
+      <img src="{{b}}assets/img/light-warm.webp" width="1600" height="1200" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري للمبة ذكية يلتف حولها شريط LED مضيء" data-alt-en="Concept design of a smart bulb with a lit LED strip looping around it" alt="تصميم تصوّري للمبة ذكية يلتف حولها شريط LED مضيء">
+      <img class="cool" src="{{b}}assets/img/light-cool.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="">
+    </div>
+    <div class="copy">
+      <h2><span lang="ar">غيّر لون الضوء، لا اللمبة</span><span lang="en">Change the light, not the bulb</span></h2>
+      <p class="lead"><span lang="ar">ضوء دافئ للسهرة، وأبيض للقراءة والعمل. اسحب المؤشر وشاهد الفرق.</span><span lang="en">Warm for the evening, white for reading and work. Drag the slider to see the difference.</span></p>
+      <div class="slide">
+        <span><span lang="ar">دافئ</span><span lang="en">Warm</span></span>
+        <input type="range" id="temp" min="0" max="100" value="0" data-label-ar="لون الضوء من دافئ إلى أبيض" data-label-en="Light colour, from warm to white" aria-label="لون الضوء من دافئ إلى أبيض">
+        <span><span lang="ar">أبيض</span><span lang="en">White</span></span>
+      </div>
+      <dl>
+        <div><dt><span lang="ar">لمبة ذكية</span><span lang="en">Smart bulb</span></dt><dd><span lang="ar">تركب في الدواية العادية من غير أسلاك جديدة.</span><span lang="en">Screws into an ordinary socket, with no new wiring.</span></dd></div>
+        <div><dt><span lang="ar">شريط LED</span><span lang="en">LED strip</span></dt><dd><span lang="ar">خلف الشاشة، أو تحت الكاونتر، أو حول السقف.</span><span lang="en">Behind the TV, under the counter or around the ceiling.</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 4. Switches and strips -->
+  <section class="pair" id="switches">
+    <article class="plaster">
+      <img src="{{b}}assets/img/switch.webp" width="1200" height="1200" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لمفتاح حائط زجاجي بثلاث دوائر مضيئة" data-alt-en="Concept design of a glass wall switch with three lit rings" alt="تصميم تصوّري لمفتاح حائط زجاجي بثلاث دوائر مضيئة">
+      <div class="copy">
+        <h2><span lang="ar">مفتاح حائط يسمع هاتفك</span><span lang="en">A wall switch that listens to your phone</span></h2>
+        <p><span lang="ar">يعمل باللمس كأي مفتاح. ومن الهاتف تطفئ ما نسيته مضاءً، وأنت في الطريق.</span><span lang="en">It works by touch like any switch. From your phone, turn off what you left on when you are already on the road.</span></p>
+      </div>
+    </article>
+    <article class="gold">
+      <img src="{{b}}assets/img/strip.webp" width="1200" height="1200" loading="lazy" decoding="async" data-alt-ar="تصميم تصوّري لمشتركين ذكيين، واحد بمقابس أوروبية وواحد بمقابس بريطانية" data-alt-en="Concept design of two smart power strips, one with European sockets and one with British sockets" alt="تصميم تصوّري لمشتركين ذكيين، واحد بمقابس أوروبية وواحد بمقابس بريطانية">
+      <div class="copy">
+        <h2><span lang="ar">مشترك يفصل ما لا تستخدمه</span><span lang="en">A power strip that cuts what you are not using</span></h2>
+        <p><span lang="ar">كل مخرج يعمل وحده من الهاتف، وبالمواعيد التي تختارها.</span><span lang="en">Each outlet works on its own from your phone, on the schedule you choose.</span></p>
+      </div>
+    </article>
+  </section>
+
+  <!-- 5. A day at home -->
+  <section class="day" id="day">
+    <div class="copy">
+      <h2><span lang="ar">يوم كامل، والبيت يتابع معك</span><span lang="en">A whole day, and the house keeps up</span></h2>
+      <p class="lead"><span lang="ar">اختر ساعة من اليوم.</span><span lang="en">Pick an hour of the day.</span></p>
+    </div>
+    <div class="view" id="dayview" data-scene="home">
+    <div class="room" aria-hidden="true">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="{{b}}assets/img/room-base-port.webp" width="880" height="1600"><img class="base" src="{{b}}assets/img/room-base-land.webp" width="1840" height="1035" alt="" decoding="async" loading="lazy"></picture>
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="{{b}}assets/img/room-strip-port.webp" width="880" height="1600"><img class="light strip" src="{{b}}assets/img/room-strip-land.webp" width="1840" height="1035" alt="" decoding="async" loading="lazy"></picture>
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="{{b}}assets/img/room-pendant-port.webp" width="880" height="1600"><img class="light pendant" src="{{b}}assets/img/room-pendant-land.webp" width="1840" height="1035" alt="" decoding="async" loading="lazy"></picture>
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="{{b}}assets/img/room-lamp-port.webp" width="880" height="1600"><img class="light lamp" src="{{b}}assets/img/room-lamp-land.webp" width="1840" height="1035" alt="" decoding="async" loading="lazy"></picture>
+    </div>
+    </div>
+    <div class="hours" role="group" data-label-ar="ساعات اليوم" data-label-en="Hours of the day" aria-label="ساعات اليوم">
+        <button type="button" data-scene="morning" aria-pressed="false"><b><span lang="ar">7:00 صباحًا</span><span lang="en">7:00 AM</span></b><span class="d"><span lang="ar">ترتفع الإضاءة بالتدريج قبل أن يرن المنبه.</span><span lang="en">The light comes up slowly, before the alarm rings.</span></span></button>
+        <button type="button" data-scene="away" aria-pressed="false"><b><span lang="ar">9:00 صباحًا</span><span lang="en">9:00 AM</span></b><span class="d"><span lang="ar">تخرج، فيُقفل الباب وتنطفئ الأنوار خلفك.</span><span lang="en">You leave. The door locks and the lights go off behind you.</span></span></button>
+        <button type="button" data-scene="home" aria-pressed="true"><b><span lang="ar">6:30 مساءً</span><span lang="en">6:30 PM</span></b><span class="d"><span lang="ar">تفتح الباب ببصمتك، فيضيء المدخل لاستقبالك.</span><span lang="en">Your fingerprint opens the door and the hallway lights up to meet you.</span></span></button>
+        <button type="button" data-scene="sleep" aria-pressed="false"><b><span lang="ar">11:00 مساءً</span><span lang="en">11:00 PM</span></b><span class="d"><span lang="ar">ضغطة واحدة تطفئ البيت، ويبقى مصباح خافت.</span><span lang="en">One press turns the house off and leaves a single dim lamp.</span></span></button>
+    </div>
+    <p class="chosen" aria-live="polite"></p>
+  </section>
+
+  <!-- 6. Installation -->
+  <section class="install silver" id="install">
+    <div class="copy">
+      <h2>[[eg,all:<span lang="ar">نركّبه ونجرّبه أمامك</span><span lang="en">We fit it and test it in front of you</span>]][[ae:<span lang="ar">من قياس الباب إلى أول فتحة</span><span lang="en">From measuring the door to opening it</span>]]</h2>
+      <p class="lead"><span lang="ar">هذه خطتنا للتركيب والدعم. التفاصيل النهائية تُعلن مع الإطلاق.</span><span lang="en">This is our plan for installation and support. Final details come with the launch.</span></p>
+    </div>
+    <ol>
+        <li><h3><span lang="ar">نقيس أولًا</span><span lang="en">We measure first</span></h3><p><span lang="ar">صور وقياسات للباب أو علبة المفتاح، قبل اختيار الموديل.</span><span lang="en">Photos and measurements of the door or switch box, before we choose a model.</span></p></li>
+        [[eg,all:<li><h3><span lang="ar">نركّب ونجرّب</span><span lang="en">We fit and test</span></h3><p><span lang="ar">يركّب الفني الجهاز، ويجرّب معك كل طريقة تشغيل.</span><span lang="en">A technician fits the device and tries every way of using it with you.</span></p></li>]][[ae:<li><h3><span lang="ar">نتفق على التركيب</span><span lang="en">We agree on the fitting</span></h3><p><span lang="ar">نخبرك قبل الطلب إن كان التركيب متاحًا في منطقتك.</span><span lang="en">We tell you before you order whether fitting is available in your area.</span></p></li>]]
+        <li><h3><span lang="ar">نربطه بهاتفك</span><span lang="en">We connect your phone</span></h3><p><span lang="ar">نضيف أفراد البيت، ونشرح التطبيق خطوة بخطوة.</span><span lang="en">We add the people at home and walk you through the app.</span></p></li>
+        <li><h3><span lang="ar">نبقى معك</span><span lang="en">We stay reachable</span></h3><p><span lang="ar">دعم بالعربية والإنجليزية بعد التركيب.</span><span lang="en">Support in Arabic and English after the installation.</span></p></li>
+    </ol>
+  </section>
+
+  <!-- 7. Two countries -->
+  <section class="lands gold" id="countries">
+    <h2><span lang="ar">لكل بلد نسخته</span><span lang="en">Each country gets its own version</span></h2>
+    <div class="two">
+      <div[[eg: class="here"]]><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="44"/><circle class="f" cx="41" cy="60" r="5.5"/><circle class="f" cx="79" cy="60" r="5.5"/><path class="f" d="M54 14h12v11H54zM54 95h12v11H54z"/></svg><h3><span lang="ar">مصر</span><span lang="en">Egypt</span></h3><p><span lang="ar">مقابس أوروبية مستديرة، من النوع C وF.</span><span lang="en">Round European sockets, types C and F.</span><br><span lang="ar">الأسعار بالجنيه، وتُعلن مع الإطلاق.</span><span lang="en">Prices in Egyptian pounds, announced at launch.</span></p>[[ae,all:<a href="{{b}}eg/" data-pick="eg"><span lang="ar">افتح نسخة مصر</span><span lang="en">Open the Egypt version</span></a>]][[eg:<b><span lang="ar">أنت هنا</span><span lang="en">You are here</span></b>]]</div>
+      <div[[ae: class="here"]]><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="8" width="104" height="104" rx="14"/><path class="f" d="M54 30h12v24H54zM26 72h21v12H26zM73 72h21v12H73z"/></svg><h3><span lang="ar">الإمارات</span><span lang="en">UAE</span></h3><p><span lang="ar">مقابس بريطانية بثلاث فتحات، من النوع G.</span><span lang="en">British three-pin sockets, type G.</span><br><span lang="ar">الأسعار بالدرهم، وتُعلن مع الإطلاق.</span><span lang="en">Prices in dirhams, announced at launch.</span></p>[[eg,all:<a href="{{b}}ae/" data-pick="ae"><span lang="ar">افتح نسخة الإمارات</span><span lang="en">Open the UAE version</span></a>]][[ae:<b><span lang="ar">أنت هنا</span><span lang="en">You are here</span></b>]]</div>
+    </div>
+  </section>
+
+  <!-- 8. Questions -->
+  <section class="faq" id="faq">
+    <h2><span lang="ar">أسئلة قبل أن تختار</span><span lang="en">Questions before you choose</span></h2>
+    <div>
+        <details><summary><span lang="ar">هل يعمل القفل لو انقطع الإنترنت؟</span><span lang="en">Does the lock work if the internet goes down?</span></summary><p><span lang="ar">نعم. البصمة والرقم والكارت والمفتاح تعمل من القفل نفسه. الإنترنت مطلوب فقط للتحكم وأنت خارج البيت.</span><span lang="en">Yes. Fingerprint, code, card and key all work on the lock itself. The internet is only needed to control it while you are away.</span></p></details>
+[[eg:        <details><summary><span lang="ar">هل يتأثر القفل بانقطاع الكهرباء؟</span><span lang="en">Does a power cut affect the lock?</span></summary><p><span lang="ar">لا. القفل يعمل بالبطاريات، فانقطاع الكهرباء لا يوقفه. والتحكم من بعيد يعود مع عودة الراوتر.</span><span lang="en">No. The lock runs on batteries, so a power cut does not stop it. Control from afar returns when your router does.</span></p></details>
+]][[ae:        <details><summary><span lang="ar">هل يتحمل القفل حرارة الصيف؟</span><span lang="en">Can the lock take the summer heat?</span></summary><p><span lang="ar">لكل موديل درجة حرارة تشغيل يحددها المصنع. نراجعها قبل اقتراح أي قفل لبوابة أو لباب تصله الشمس.</span><span lang="en">Every model has an operating temperature set by its maker. We check it before suggesting a lock for a gate or a door that gets the sun.</span></p></details>
+]]        <details><summary><span lang="ar">ماذا لو نفدت بطارية القفل؟</span><span lang="en">What if the lock battery runs out?</span></summary><p><span lang="ar">نختار الأقفال بثلاثة شروط: تنبيه قبل نفاد البطارية، ومدخل طوارئ للكهرباء من الخارج، ومفتاح عادي.</span><span lang="en">We choose locks on three conditions: a warning before the battery runs out, an emergency power contact on the outside, and an ordinary key.</span></p></details>
+        <details><summary><span lang="ar">هل أحتاج إلى جهاز ربط (Gateway)؟</span><span lang="en">Do I need a gateway?</span></summary><p><span lang="ar">أجهزة الواي فاي تتصل بالراوتر مباشرة. بعض الأقفال تحتاج جهاز ربط صغيرًا للتحكم من خارج البيت، وسنكتب ذلك بوضوح على كل منتج.</span><span lang="en">Wi-Fi devices connect straight to your router. Some locks need a small gateway for control from outside, and we will say so clearly on each product.</span></p></details>
+        <details><summary><span lang="ar">أسكن في شقة إيجار، هل يناسبني؟</span><span lang="en">I rent my flat. Does it suit me?</span></summary><p><span lang="ar">اللمبات والمشتركات لا تحتاج أي تعديل. والقفل الأسطواني يركب مكان السلندر، ويمكنك إعادة القديم عند الانتقال.</span><span lang="en">Bulbs and power strips change nothing in the flat. The cylinder lock takes the place of the old cylinder, which you can put back when you move.</span></p></details>
+        <details><summary><span lang="ar">هل يحتاج المفتاح الذكي إلى سلك نيوترال؟</span><span lang="en">Does the smart switch need a neutral wire?</span></summary><p><span lang="ar">بعض الأنواع تحتاجه وبعضها لا. نراجع علبة المفتاح في بيتك قبل اختيار النوع.</span><span lang="en">Some types do and some do not. We check the switch box in your home before choosing one.</span></p></details>
+        <details><summary><span lang="ar">متى يمكنني الشراء؟</span><span lang="en">When can I buy?</span></summary><p><span lang="ar">المنتجات قيد التجهيز، ولا يوجد بيع من هذا الموقع الآن.</span><span lang="en">The products are being prepared, and nothing is on sale from this site yet.</span></p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="{{b}}assets/logo/luxora-logo-full.svg" width="1600" height="850" loading="lazy" alt="LUXORA Smart Living">
+  <p class="soon"><span lang="ar">قريبًا في [[eg:مصر]][[ae:الإمارات]][[all:مصر والإمارات]]</span><span lang="en">Coming soon to [[eg:Egypt]][[ae:the UAE]][[all:Egypt and the UAE]]</span></p>
+  <span class="cc" role="group" data-label-ar="البلد" data-label-en="Country" aria-label="البلد"><a href="{{b}}eg/" data-pick="eg"[[eg: aria-current="true"]]><i></i><span lang="ar">مصر</span><span lang="en">Egypt</span></a><a href="{{b}}ae/" data-pick="ae"[[ae: aria-current="true"]]><i></i><span lang="ar">الإمارات</span><span lang="en">UAE</span></a></span>
+  <div id="contact" hidden></div>
+  <p class="small"><span lang="ar">موقع معاينة. كل صور المنتجات تصاميم تصوّرية، وليست منتجات معروضة للبيع.</span><span lang="en">Preview site. All product pictures are concept designs, not products on sale.</span></p>
+</footer>
+<script src="{{b}}config.js?v=3"></script>
+<script src="{{b}}site.js?v=3"></script>
+</body>
+</html>

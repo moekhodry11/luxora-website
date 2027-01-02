@@ -1,4 +1,4 @@
-"""Concept product renders. python3 scene_products.py <lock|cylinder|light|switch|strip> <textures> <out.png> [scale] [samples] [variant]"""
+"""Concept product renders. python3 scene_products.py <lock|cylinder|gate|light|switch|strip> <textures> <out.png> [scale] [samples] [variant]"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from bl import *
 what, tex, out = sys.argv[1:4]; k = float(sys.argv[4]) if len(sys.argv) > 4 else 1; smp = int(sys.argv[5]) if len(sys.argv) > 5 else 128; var = sys.argv[6] if len(sys.argv) > 6 else ''
@@ -38,6 +38,19 @@ if what == 'cylinder':
     area((-.5, -.6, .5), (0, 0, 0), .3, .7, 5.5); area((.5, -.3, .1), (0, 0, 0), .08, .7, 2.4, '#fff1dc'); area((0, -.3, .7), (0, 0, 0), .7, .2, 2.6)
     area((.42, -.75, .0), (0, 0, 0), .05, .8, .7)
     bg(.35, (.9, .93, 1)); cam((-.26, -.46, .10), (0, -.03, -.016), 88, dof=.52, f=9); W, H = 1200, 1200; exp = .1
+if what == 'gate':
+    wall = mat('wall', '#d5d7db', 0, .7); box((0, .62, 0), (8, .06, 8), wall, 0)
+    bar = mat('bar', '#1b1c1f', .55, .42, bump=(260, .05), coat=.1)
+    for x in (-.36, -.24, -.12, .135, .255, .375): box((x, .03, 0), (.022, .022, 4), bar, .002)
+    box((.004, .024, 0), (.118, .034, 4), bar, .003); box((0, .03, .30), (4, .03, .045), bar, .003); box((0, .03, -.34), (4, .03, .045), bar, .003)
+    h = .20; plate((0, -.014, 0), .092, h, .042, .016, satin, .004); plate((0, -.0362, -.004), .084, h-.016, .005, .012, glass, .0016, n=20)
+    plate((0, -.030, h/2+.001), .102, .010, .076, .005, satin, .002)   # rain hood
+    mark((0, -.0389, h/2-.030), .036); decal(T('pad.png'), (0, -.0389, .014), .056, '#ffffff', 0, .5, 1.2)
+    fz = -.066; torus((0, -.0388, fz), .0138, .0010, gold); decal(T('finger.png'), (0, -.039, fz), .0185, '#f4d69c', 0, .5, .9)
+    cyl((0, -.006, -.150), .0125, .012, gold, FY, .0015); box((0, -.0122, -.152), (.002, .001, .0105), dark, 0); cyl((0, -.0121, -.148), .0027, .001, dark, FY, 0)
+    area((-.7, -.9, .7), (0, 0, 0), .5, 1.0, 13, '#ffffff'); area((.75, -.55, .1), (0, 0, 0), .15, 1.1, 5, '#fff1dc'); area((0, -.5, 1.0), (0, 0, 0), 1, .3, 5); area((0, -.2, 1.6), (0, .6, 0), 2, .6, 26)
+    area((.62, -1.45, .25), (0, 0, .05), .07, 1.4, 1.6)
+    bg(.45, (.9, .93, 1)); cam((-.40, -1.0, .10), (.0, -.01, -.012), 84, dof=1.06, f=4.5); W, H = 1200, 1200; exp = .1
 if what == 'light':
     wm = var != 'cool'; c = '#ffc48a' if wm else '#cfe2ff'
     g = mat('floor', '#101113', 0, .18, bump=(4, .02)); box((0, 0, -.01), (6, 6, .02), g, 0); box((0, 1.1, 1), (6, .02, 3), mat('w', '#26272a', 0, .8, bump=(12, .2)), 0)

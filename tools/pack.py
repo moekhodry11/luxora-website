@@ -8,7 +8,7 @@ src = sys.argv[1]
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'img')
 rng = np.random.default_rng(1)
 jobs = [(f'room_{l}_{s}', f'room-{l}-{s}', .9, 88) for s in ('land', 'port') for l in ('base', 'strip', 'pendant', 'lamp')]
-jobs += [('lock', 'lock', 1, 94), ('cylinder', 'cylinder', 1, 94), ('strip', 'strip', .5, 92), ('switch', 'switch', .5, 92),
+jobs += [('lock', 'lock', 1, 94), ('cylinder', 'cylinder', 1, 94), ('gate', 'gate', 1, 92), ('strip', 'strip', .5, 92), ('switch', 'switch', .5, 92),
          ('light_warm', 'light-warm', .9, 90), ('light_cool', 'light-cool', .9, 90)]
 for a, b, grain, q in jobs:
     p = os.path.join(src, a + '.png')
